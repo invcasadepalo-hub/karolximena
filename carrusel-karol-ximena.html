@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karol Ximena | Galería</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; }
+  body {
+    display: grid; place-items: center; overflow: hidden;
+    background: linear-gradient(145deg, #eef3fa, #faf9f8 52%, #e8edf6);
+  }
+  .gallery {
+    position: relative; width: 100%; height: 100%; min-height: 320px;
+    overflow: hidden; background: #f4f6fa;
+  }
+  .slide {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity .75s ease, visibility .75s ease;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide img {
+    display: block; width: 100%; height: 100%; object-fit: contain;
+    transform: scale(1); transform-origin: center center;
+  }
+  .slide.active img { animation: gentleZoom 3s ease-out both; }
+  @keyframes gentleZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.075); }
+  }
+  .silver-line {
+    position: absolute; inset: 12px; border: 1px solid rgba(177,190,208,.45);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide { transition: none; }
+    .slide.active img { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="gallery" aria-label="Galería de fotografías de Karol Ximena">
+    <div class="slide active"><img src="karol-ximena-01.jpg" alt="Fotografía 1 de Karol Ximena"></div>
+    <div class="slide"><img src="karol-ximena-02.jpg" alt="Fotografía 2 de Karol Ximena"></div>
+    <div class="slide"><img src="karol-ximena-03.jpg" alt="Fotografía 3 de Karol Ximena"></div>
+    <div class="slide"><img src="karol-ximena-04.jpg" alt="Fotografía 4 de Karol Ximena"></div>
+    <div class="silver-line" aria-hidden="true"></div>
+  </main>
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+  window.setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    // Reinicia el acercamiento en cada fotografía.
+    const img = slides[current].querySelector('img');
+    img.style.animation = 'none';
+    void img.offsetWidth;
+    img.style.animation = '';
+    slides[current].classList.add('active');
+  }, 3000);
+})();
+</script>
+</body>
+</html>
