@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf2fb">
+  <title>Karol Ximena | Mis XV años</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poiret+One&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: transparent;
+      font-family: 'Poiret One', 'Century Gothic', sans-serif;
+    }
+    main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .envelope-wrap {
+      position: relative;
+      width: min(100%, 520px);
+      line-height: 0;
+      margin: auto;
+      isolation: isolate;
+    }
+    .envelope {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    /* Botón invisible colocado sobre el sello de mariposa */
+    .seal-link {
+      position: absolute;
+      left: 48.3%;
+      top: 46.5%;
+      width: 23%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+      z-index: 3;
+    }
+    .seal-link:focus-visible {
+      box-shadow: 0 0 0 3px rgba(255,255,255,.95), 0 0 18px 7px rgba(158,181,208,.65);
+    }
+    .sparkle-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .sparkle {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--size);
+      height: var(--size);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.15) rotate(0deg);
+      color: #fff;
+      text-shadow: 0 0 4px #fff, 0 0 9px #c8d8e9, 0 0 15px #91a9c5;
+      font-family: Georgia, serif;
+      font-size: var(--size);
+      line-height: 1;
+      animation: none;
+    }
+    .seal-link.sparkling .sparkle { animation: silverTwinkle 950ms ease-out var(--delay) both; }
+    @keyframes silverTwinkle {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.1) rotate(0deg); }
+      22% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(45deg); }
+      65% { opacity: .9; transform: translate(-50%, -50%) scale(.75) rotate(90deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(.1) rotate(135deg); }
+    }
+    .hint {
+      width: 100%;
+      margin: 18px 0 0;
+      color: #718ba8;
+      font: 14px/1.5 'Poiret One', 'Century Gothic', sans-serif;
+      font-weight: 600;
+      letter-spacing: .19em;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255,255,255,.9);
+    }
+    .hint::before, .hint::after {
+      content: '✧';
+      color: #aabbd0;
+      margin: 0 10px;
+      font-size: 15px;
+    }
+    @media (max-width: 420px) {
+      body { padding: 10px; }
+      .envelope-wrap { width: min(100%, 430px); }
+      .hint { margin-top: 14px; font-size: 12px; letter-spacing: .14em; }
+      .hint::before, .hint::after { margin: 0 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .seal-link.sparkling .sparkle { animation-duration: 450ms; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="envelope-wrap" aria-label="Sobre de invitación de Karol Ximena">
+      <img class="envelope" src="sobre-azul-plata.png" alt="Sobre azul porcelana con detalles plateados y sello de mariposa">
+      <button class="seal-link" id="openInvitation" type="button" aria-label="Toca el sello para abrir la invitación" title="Toca el sello para abrir la invitación">
+        <span class="sparkle-layer" aria-hidden="true">
+          <span class="sparkle" style="--x:18%;--y:25%;--size:17px;--delay:0ms">✦</span>
+          <span class="sparkle" style="--x:78%;--y:18%;--size:13px;--delay:90ms">✧</span>
+          <span class="sparkle" style="--x:88%;--y:48%;--size:18px;--delay:170ms">✦</span>
+          <span class="sparkle" style="--x:72%;--y:82%;--size:12px;--delay:240ms">✧</span>
+          <span class="sparkle" style="--x:24%;--y:83%;--size:16px;--delay:310ms">✦</span>
+          <span class="sparkle" style="--x:10%;--y:55%;--size:12px;--delay:390ms">✧</span>
+          <span class="sparkle" style="--x:48%;--y:7%;--size:13px;--delay:460ms">✦</span>
+          <span class="sparkle" style="--x:50%;--y:94%;--size:15px;--delay:530ms">✧</span>
+        </span>
+      </button>
+    </div>
+    <p class="hint">Toca el sello para abrir la invitación</p>
+  </main>
+
+  <script>
+    (function () {
+      const button = document.getElementById('openInvitation');
+      const invitationURL = 'https://sites.google.com/view/karol-ximena/home';
+      let opening = false;
+
+      button.addEventListener('click', function () {
+        if (opening) return;
+        opening = true;
+        button.classList.add('sparkling');
+        button.setAttribute('aria-label', 'Abriendo la invitación de Karol Ximena');
+        window.setTimeout(function () {
+          window.location.href = invitationURL;
+        }, 1050);
+      });
+    })();
+  </script>
+</body>
+</html>
